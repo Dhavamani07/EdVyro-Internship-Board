@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and filter open internships at Tarang Learning Collective.">
+  <meta name="theme-color" content="#0b6e4f">
+  <title>Internships | Tarang Learning Collective</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to internships</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="org">TARANG LEARNING COLLECTIVE</p>
+      <h1>Find your next <span>opportunity.</span></h1>
+      <p class="lead">Explore meaningful internships, build practical skills, and take your next step.</p>
+      <p class="header-note">24 opportunities <span aria-hidden="true">·</span> 8 learning domains</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="board-title">
+      <div>
+        <p class="eyebrow">OPPORTUNITIES FOR STUDENTS</p>
+        <h2 id="board-title">Open internships</h2>
+        <p class="intro-copy">Find a role that matches your interests and the way you want to work.</p>
+      </div>
+    </section>
+
+    <form class="filters" role="search" aria-label="Filter internships" novalidate>
+      <div class="field search-field">
+        <label for="q">Search by role or skill</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Try “Python”, “designer” or “writing”">
+      </div>
+      <div class="field">
+        <label for="domain">Learning domain</label>
+        <select id="domain" name="domain">
+          <option value="all">All domains</option>
+        </select>
+      </div>
+      <fieldset class="field mode-field">
+        <legend>Work mode</legend>
+        <div class="radio-options">
+          <label class="radio-option"><input type="radio" name="mode" value="all" checked><span>Any</span></label>
+          <label class="radio-option"><input type="radio" name="mode" value="Remote"><span>Remote</span></label>
+          <label class="radio-option"><input type="radio" name="mode" value="Hybrid"><span>Hybrid</span></label>
+          <label class="radio-option"><input type="radio" name="mode" value="On-site"><span>On-site</span></label>
+        </div>
+      </fieldset>
+      <button class="clear-top" id="clear-top" type="reset">Clear filters</button>
+    </form>
+
+    <div class="results-toolbar">
+      <p id="count" class="count" aria-live="polite" aria-atomic="true">Loading internships…</p>
+      <span class="sort-note">Explore all opportunities</span>
+    </div>
+    <section id="results" aria-labelledby="results-heading" tabindex="-1">
+      <h2 id="results-heading" class="visually-hidden">Internship results</h2>
+      <div id="state" class="state" role="status" hidden></div>
+      <ul id="list" class="cards" aria-busy="true"></ul>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="card-topline"><span class="domain-tag" data-field="domain"></span><span class="mode-tag" data-field="mode"></span></div>
+      <h3 data-field="title"></h3>
+      <p class="organisation" data-field="organisation"></p>
+      <p class="location" data-field="location"></p>
+      <ul class="skill-list" data-field="skills" aria-label="Skills"></ul>
+      <div class="card-meta">
+        <span><strong data-field="openings"></strong> openings</span>
+        <span>Apply by <strong data-field="applyBy"></strong></span>
+      </div>
+      <button type="button" class="details-btn">View internship details</button>
+    </li>
+  </template>
+
+  <dialog id="details" class="details-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <p class="eyebrow">INTERNSHIP DETAILS</p>
+      <button type="button" class="icon-close" id="dialog-close" aria-label="Close details">×</button>
+    </div>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-org" class="dialog-org"></p>
+    <div id="dialog-tags" class="dialog-tags"></div>
+    <p id="dialog-description" class="dialog-description"></p>
+    <div class="dialog-section"><h3>What you’ll work on</h3><p id="dialog-responsibilities"></p></div>
+    <div class="dialog-section"><h3>Skills you can bring</h3><ul id="dialog-skills" class="dialog-skill-list"></ul></div>
+    <div class="dialog-facts">
+      <p><span>Location</span><strong id="dialog-location"></strong></p>
+      <p><span>Openings</span><strong id="dialog-openings"></strong></p>
+      <p><span>Apply by</span><strong id="dialog-date"></strong></p>
+    </div>
+    <button type="button" class="dialog-done" id="dialog-done">Close details</button>
+  </dialog>
+
+  <footer class="site-footer"><p>Tarang Learning Collective <span>·</span> Fictional organisation and data for an EdVyro practice task.</p></footer>
+  <script src="filter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
